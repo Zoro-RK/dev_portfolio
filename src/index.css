@@ -1,0 +1,599 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Exact 3-Color Mythical Japanese Palette sampled from reference: Obsidian Sumi, Kinpaku Gold, Shu Vermilion */
+  --color-sumi: #0F0D12;
+  --color-gold: #D3B36B;
+  --color-gold-bright: #E2C37E;
+  --color-vermilion: #DF4636;
+
+  /* Authentic Japanese Editorial & Display Typography (2+1 Rule) */
+  --font-mythical: "Shippori Mincho", Georgia, serif;
+  --font-editorial: "Shippori Mincho", Georgia, serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --sumi: #0F0D12;
+  --gold: #D3B36B;
+  --gold-bright: #E2C37E;
+  --vermilion: #DF4636;
+  --bg-canvas: #E4E4E2;
+  --text-ink: #0F0D12;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #0F0D12;
+  --text-ink: #E2C37E;
+}
+
+/* Replace native browser scrollbar with our custom Katana vertical side progress rail */
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-editorial);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  overflow-x: hidden;
+  letter-spacing: 0.012em;
+}
+
+.font-mythical {
+  font-family: var(--font-mythical);
+  text-wrap: balance;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-code {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom accessible focus rings strictly within 3-color system */
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+/* Subtle horizontal ink-stroke underline for clean nav typography */
+.ink-link {
+  position: relative;
+}
+
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ink-link:hover::after,
+.ink-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Dual-layer vertical link-roll hover micro-interaction (inspired by d-a-d.gr) */
+.link-roll {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.link-roll > span {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-roll > span + span {
+  transform: translate3d(0, 125%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-roll-host:hover .link-roll > span:first-child,
+  .link-roll-host:focus-visible .link-roll > span:first-child {
+    transform: translate3d(0, -125%, 0);
+  }
+
+  .link-roll-host:hover .link-roll > span + span,
+  .link-roll-host:focus-visible .link-roll > span + span {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@property --ink-spread {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* Sumi-e ink spread reveal: soft wet-ink wash blooming outward on scroll-down, fading away when scrolled back up */
+.ink-reveal {
+  opacity: 0;
+  --ink-spread: 0%;
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  filter: blur(4px);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 18% 50%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.62),
+    rgba(0, 0, 0, 0.48) calc(var(--ink-spread) * 0.84),
+    transparent var(--ink-spread)
+  );
+  mask-image: radial-gradient(
+    ellipse at 18% 50%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.62),
+    rgba(0, 0, 0, 0.48) calc(var(--ink-spread) * 0.84),
+    transparent var(--ink-spread)
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transition:
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    --ink-spread 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.ink-reveal--wipe {
+  -webkit-mask-image: radial-gradient(
+    ellipse at 8% 55%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.48) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+  mask-image: radial-gradient(
+    ellipse at 8% 55%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.48) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+  transition:
+    opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 440ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    --ink-spread 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ink-reveal.is-in {
+  opacity: 1;
+  --ink-spread: 175%;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.ink-reveal--wipe.is-in {
+  --ink-spread: 185%;
+}
+
+/* Sakura branch backdrop ink-spread bloom (soft-feathered ink wash from branch origin on scroll-down, fades on scroll-up) */
+.sakura-ink-spread {
+  opacity: 0;
+  --ink-spread: 0%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transition:
+    opacity 440ms cubic-bezier(0.16, 1, 0.3, 1),
+    --ink-spread 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.sakura-ink-spread--top-right {
+  -webkit-mask-image: radial-gradient(
+    circle at 88% 12%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.45) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+  mask-image: radial-gradient(
+    circle at 88% 12%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.45) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+}
+
+.sakura-ink-spread--bottom-left {
+  -webkit-mask-image: radial-gradient(
+    circle at 12% 88%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.45) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+  mask-image: radial-gradient(
+    circle at 12% 88%,
+    #000 0%,
+    #000 calc(var(--ink-spread) * 0.6),
+    rgba(0, 0, 0, 0.45) calc(var(--ink-spread) * 0.82),
+    transparent var(--ink-spread)
+  );
+}
+
+.sakura-ink-spread.is-in {
+  opacity: 1;
+  --ink-spread: 185%;
+}
+
+/* Horizontal brush rule draw animation */
+.ink-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.ink-rule.is-in {
+  transform: scaleX(1);
+}
+
+/* Ambient drifting sumi-e & washi mist motion */
+@keyframes sumiMistDrift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1.02);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.07);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1.02);
+    opacity: 0.72;
+  }
+}
+
+@keyframes heroSakuraBreath {
+  0%,
+  100% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(1.11);
+  }
+}
+
+.animate-sumi-mist {
+  animation: sumiMistDrift 18s ease-in-out infinite;
+}
+
+.animate-hero-breath {
+  animation: heroSakuraBreath 16s ease-in-out infinite;
+}
+
+/* Traditional Japanese Seigaiha / Interlocking Wave Lattice Pattern (Gold hairline on Obsidian #0F0D12) */
+@utility pattern-seigaiha-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23D3B36B' stroke-opacity='0.18' stroke-width='0.9'%3E%3Cpath d='M0 32 A32 32 0 0 1 64 32 M8 32 A24 24 0 0 1 56 32 M16 32 A16 16 0 0 1 48 32 M24 32 A8 8 0 0 1 40 32'/%3E%3Cpath d='M-32 16 A32 32 0 0 1 32 16 M-24 16 A24 24 0 0 1 24 16 M-16 16 A16 16 0 0 1 16 16 M-8 16 A8 8 0 0 1 8 16'/%3E%3Cpath d='M32 16 A32 32 0 0 1 96 16 M40 16 A24 24 0 0 1 88 16 M48 16 A16 16 0 0 1 80 16 M56 16 A8 8 0 0 1 72 16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 32px;
+}
+
+/* Traditional Japanese Seigaiha Pattern (Subtle Obsidian hairline on clean bright surfaces) */
+@utility pattern-seigaiha-gold {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%230F0D12' stroke-opacity='0.055' stroke-width='0.85'%3E%3Cpath d='M0 32 A32 32 0 0 1 64 32 M8 32 A24 24 0 0 1 56 32 M16 32 A16 16 0 0 1 48 32 M24 32 A8 8 0 0 1 40 32'/%3E%3Cpath d='M-32 16 A32 32 0 0 1 32 16 M-24 16 A24 24 0 0 1 24 16 M-16 16 A16 16 0 0 1 16 16 M-8 16 A8 8 0 0 1 8 16'/%3E%3Cpath d='M32 16 A32 32 0 0 1 96 16 M40 16 A24 24 0 0 1 88 16 M48 16 A16 16 0 0 1 80 16 M56 16 A8 8 0 0 1 72 16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 32px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Celestial dark/bright toggle switch animation (moon-to-sun eclipse morph + twinkling stars) */
+.celestial-tg {
+  position: relative;
+  width: 68px;
+  height: 34px;
+  border-radius: 999px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(223, 185, 102, 0.42);
+  background: rgba(15, 13, 18, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.5s;
+}
+
+.celestial-tg:hover {
+  border-color: var(--vermilion);
+}
+
+.celestial-tg[aria-checked="true"] {
+  border-color: rgba(15, 13, 18, 0.32);
+  background: rgba(228, 228, 226, 0.78);
+}
+
+.celestial-tg[aria-checked="true"]:hover {
+  border-color: var(--vermilion);
+}
+
+.celestial-tg .celestial-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #DFB966;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.65s cubic-bezier(0.68, -0.4, 0.27, 1.4),
+    background 0.5s;
+}
+
+.celestial-tg[aria-checked="true"] .celestial-knob {
+  transform: translateX(34px);
+  background: #0F0D12;
+}
+
+.celestial-tg .celestial-knob svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+
+.celestial-tg .celestial-orb {
+  fill: #0F0D12;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+    fill 0.5s;
+}
+
+.celestial-tg .celestial-cut {
+  fill: #000000;
+  transition: transform 0.65s cubic-bezier(0.68, -0.4, 0.27, 1.4);
+}
+
+.celestial-tg .celestial-rays {
+  fill: none;
+  stroke: #DF4636;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s;
+}
+
+.celestial-tg[aria-checked="true"] .celestial-orb {
+  transform: scale(0.62);
+  fill: #DF4636;
+}
+
+.celestial-tg[aria-checked="true"] .celestial-cut {
+  transform: translate(16px, -16px);
+}
+
+.celestial-tg[aria-checked="true"] .celestial-rays {
+  transform: none;
+  opacity: 1;
+}
+
+.celestial-tg .celestial-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #DFB966;
+  animation: celestialTwinkle 2.4s ease-in-out var(--d, 0s) infinite;
+  transition: opacity 0.4s, transform 0.6s;
+}
+
+.celestial-tg[aria-checked="true"] .celestial-star {
+  opacity: 0 !important;
+  transform: translateX(-14px);
+  animation: none;
+}
+
+@keyframes celestialTwinkle {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+}
+
+/* Circular iris reveal from the theme toggle via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Sakura blossom music toggle button */
+.moi-music {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 13, 18, 0.32);
+  background: rgba(228, 228, 226, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.35s, transform 0.15s;
+}
+
+html.dark .moi-music {
+  border-color: rgba(223, 185, 102, 0.42);
+  background: rgba(15, 13, 18, 0.72);
+}
+
+.moi-music:hover {
+  border-color: var(--vermilion);
+}
+
+html.dark .moi-music:hover {
+  border-color: #DFB966;
+}
+
+.moi-music:active {
+  transform: scale(0.95);
+}
+
+.moi-music svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: moi-spin 6s linear infinite;
+  animation-play-state: paused;
+}
+
+.moi-music .moi-petals {
+  fill: transparent;
+  stroke: #0F0D12;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 0.4s, stroke 0.3s;
+}
+
+html.dark .moi-music .moi-petals {
+  stroke: #DFB966;
+}
+
+.moi-music[aria-pressed="true"] svg {
+  animation-play-state: running;
+}
+
+.moi-music[aria-pressed="true"] .moi-petals {
+  fill: #0F0D12;
+}
+
+html.dark .moi-music[aria-pressed="true"] .moi-petals {
+  fill: #DFB966;
+}
+
+.moi-music::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--vermilion);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.moi-music[aria-pressed="true"]::after {
+  animation: moi-ripple 2s ease-out infinite;
+}
+
+@keyframes moi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moi-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ink-reveal,
+  .ink-reveal--wipe,
+  .sakura-ink-spread {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .ink-rule {
+    transform: scaleX(1) !important;
+  }
+  .animate-sumi-mist,
+  .animate-hero-breath {
+    animation: none !important;
+  }
+  .celestial-tg .celestial-knob,
+  .celestial-tg .celestial-orb,
+  .celestial-tg .celestial-cut,
+  .celestial-tg .celestial-rays {
+    transition: none !important;
+  }
+  .celestial-tg .celestial-star {
+    animation: none !important;
+  }
+  .moi-music svg,
+  .moi-music::after {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

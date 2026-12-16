@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOIDEV music button</title>
+<style>
+/* demo page only */
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0909}
+
+/* copy from here */
+.moi-music{position:relative;width:44px;height:44px;padding:6px;border-radius:50%;
+  border:1px solid #6b5a38;background:rgba(18,14,12,.75);cursor:pointer}
+.moi-music svg{display:block;width:100%;height:100%;
+  animation:moi-spin 6s linear infinite;animation-play-state:paused}
+.moi-music .petals{fill:transparent;stroke:#d9b871;stroke-width:1.5;stroke-linejoin:round;transition:fill .4s}
+.moi-music[aria-pressed="true"] svg{animation-play-state:running}
+.moi-music[aria-pressed="true"] .petals{fill:#d9b871}
+.moi-music::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #cf5140;opacity:0;pointer-events:none}
+.moi-music[aria-pressed="true"]::after{animation:moi-ripple 2s ease-out infinite}
+.moi-music:hover{border-color:#d9b871}
+.moi-music:focus-visible{outline:2px solid #cf5140;outline-offset:3px}
+@keyframes moi-spin{to{transform:rotate(360deg)}}
+@keyframes moi-ripple{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.moi-music svg,.moi-music::after{animation:none!important}}
+/* to here */
+</style>
+</head>
+<body>
+
+<button type="button" class="moi-music" id="moi-music" aria-pressed="false" aria-label="Theme music" title="Theme music">
+  <svg viewBox="-20 -20 40 40" aria-hidden="true">
+    <defs><path id="moi-petal" d="M0-2C-7-5-10-13-4-17L0-14L4-17C10-13 7-5 0-2Z"/></defs>
+    <g class="petals">
+      <use href="#moi-petal"/>
+      <use href="#moi-petal" transform="rotate(72)"/>
+      <use href="#moi-petal" transform="rotate(144)"/>
+      <use href="#moi-petal" transform="rotate(216)"/>
+      <use href="#moi-petal" transform="rotate(288)"/>
+    </g>
+    <circle r="3" fill="#cf5140"/>
+  </svg>
+</button>
+
+<!-- put your track path in src, e.g. src="/audio/theme.mp3" -->
+<audio id="theme-music" src="" loop preload="none"></audio>
+
+<script>
+(() => {
+  const button = document.getElementById('moi-music');
+  const audio = document.getElementById('theme-music');
+  const show = on => button.setAttribute('aria-pressed', String(on));
+
+  // the flower follows the audio itself, so it stays in sync however the music stops
+  audio.addEventListener('playing', () => show(true));
+  ['pause', 'ended', 'waiting', 'error'].forEach(e => audio.addEventListener(e, () => show(false)));
+
+  button.addEventListener('click', () => {
+    // preview only: with no track set, just toggle the animation
+    if (!audio.getAttribute('src')) return show(button.getAttribute('aria-pressed') !== 'true');
+    if (audio.paused) audio.play().catch(() => show(false));
+    else audio.pause();
+  });
+})();
+</script>
+</body>
+</html>

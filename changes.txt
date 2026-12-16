@@ -1,0 +1,134 @@
+MOIDEV Portfolio — Change Log (changes.txt)
+==========================================
+Date: 2026-12-16
+Workspace: /Users/ruuban/Desktop/dev_portfolio
+
+Summary of Changes
+------------------
+1. Professional Content Alignment
+   - Updated site metadata, headings, editorial copy, tenets, metrics, capabilities,
+     client endorsement, and contact form text from fictional agency copy to a
+     professional software engineering & enterprise systems studio positioning.
+
+2. Portfolio Projects Updated (src/data/studioData.ts -> STUDIO_WORKS)
+   Replaced the 4 placeholder works with the 6 requested systems & platforms:
+   - 01: Enterprise Resource Planning (ERP) System (Enterprise Systems)
+   - 02: Supermarket Billing & POS System (Commerce & Retail)
+   - 03: Placement CRM Platform (Platforms & EdTech)
+   - 04: Transport Management System (TMS) (Enterprise Systems)
+   - 05: VJ Home Foods — Digital Storefront (Commerce & Retail)
+   - 06: TNPSC Study Circle — Collaborative Preparation Space (Platforms & EdTech)
+   Updated WorkCategory and WORK_CATEGORIES to:
+   - 'All Works' | 'Enterprise Systems' | 'Commerce & Retail' | 'Platforms & EdTech'
+
+3. Team Member Profiles Added (src/data/studioData.ts & src/components/AboutSection.tsx)
+   Added TEAM_MEMBERS and rendered the "Core Engineering Team" profile grid in
+   AboutSection with GitHub avatars (plus initials fallback) and direct profile links:
+   - Zoro-RK       -> https://github.com/Zoro-RK
+   - DEV2111moi    -> https://github.com/DEV2111moi
+   - Yokesh2203    -> https://github.com/Yokesh2203
+   - ajjiajji      -> https://github.com/ajjiajji
+
+4. Modified Files
+   - index.html
+     Updated <title>, meta description, og:title, and og:description.
+   - metadata.json
+     Updated project name and description.
+   - src/data/studioData.ts
+     Updated LOADER_PHRASES, STUDIO_METRICS, WORK_CATEGORIES, STUDIO_WORKS (6 projects),
+     CRAFT_CHAPTERS, STUDIO_TESTIMONIAL, image alt texts, and added TeamMember / TEAM_MEMBERS.
+   - src/components/AboutSection.tsx
+     Updated heading, studio manifesto, 3 engineering tenets, fallback label, and added
+     the 4-member Core Engineering Team GitHub profile grid.
+   - src/components/WorksSection.tsx
+     Updated section heading ("Selected Systems & Platforms") and modal CTA
+     ("Request a Similar System").
+   - src/components/CraftSection.tsx
+     Updated section heading ("Disciplined Engineering From Core to Interface").
+   - src/components/ContactSection.tsx
+     Updated DISCIPLINES, section heading/copy, studio contact details, form placeholders,
+     and footer descriptor ("Software & Systems Engineering").
+   - src/utils/studioLogic.test.ts
+     Updated filterWorksByCategory test assertions to match the new WorkCategory values.
+   - changes.txt
+     Created this change log file recording all updates.
+
+5. Follow-up Updates (About Section, Team Order, Works Order, Generated Artwork & Metrics)
+   - src/components/AboutSection.tsx
+     Removed the studio image plate from the About Us section and rebalanced the
+     editorial manifesto and engineering tenets into a clean 12-column split.
+   - src/data/studioData.ts
+     * Swapped DEV2111moi (MOIDEV profile) to be first in TEAM_MEMBERS:
+       DEV2111moi -> Zoro-RK -> Yokesh2203 -> ajjiajji.
+     * Updated STUDIO_METRICS first metric from "06+" to "15+" Core Production Systems.
+     * Reordered STUDIO_WORKS to:
+       01: Placement CRM Platform (featured)
+       02: Transport Management System (TMS)
+       03: VJ Home Foods — Digital Storefront
+       04: Enterprise Resource Planning (ERP) System
+       05: Supermarket Billing & POS System
+       06: TNPSC Study Circle — Collaborative Preparation Space
+     * Generated and wired 6 custom 16:9 themed images matching each work and the
+       obsidian/antique-gold/vermilion aesthetic:
+       - src/assets/images/work_placement_crm.jpg
+       - src/assets/images/work_tms.jpg
+       - src/assets/images/work_vj_home_foods.jpg
+       - src/assets/images/work_erp_system.jpg
+       - src/assets/images/work_supermarket_billing.jpg
+       - src/assets/images/work_tnpsc_study_circle.jpg
+
+6. Live Project Links & Dev Server Shutdown
+   - Stopped the local Vite dev server.
+   - src/data/studioData.ts
+     Added optional `liveUrl?: string` to `WorkProject` and configured live URLs:
+     * Placement CRM Platform -> https://crm-suma.vercel.app/
+     * VJ Home Foods — Digital Storefront -> https://www.vjhomefoods.com/
+   - src/components/WorksSection.tsx
+     Added a "Live" indicator on work cards with `liveUrl` and a "Visit Live Site"
+     external link button inside the project detail modal.
+
+7. Contact Section Updates
+   - src/components/ContactSection.tsx
+     * Updated Direct Contact email to dev2111moi@gmail.com (mailto:dev2111moi@gmail.com).
+     * Removed the Discipline dropdown field and DISCIPLINES list from the inquiry form.
+   - src/utils/studioLogic.ts
+     * Made InquiryFormValues.discipline optional.
+
+8. Bespoke Domain-Specific Work Visuals
+   - Replaced the previous abstract work images with 6 bespoke 16:9 SVG UI/product
+     visuals tailored to each system (AI image generation quota was exhausted):
+     * src/assets/images/work_placement_crm.svg
+     * src/assets/images/work_tms.svg
+     * src/assets/images/work_vj_home_foods.svg
+     * src/assets/images/work_erp_system.svg
+     * src/assets/images/work_supermarket_billing.svg
+     * src/assets/images/work_tnpsc_study_circle.svg
+   - Updated image paths and imageAlt descriptions in src/data/studioData.ts.
+
+9. Upgraded Webpage Soundscape
+   - src/utils/sanctuaryAudio.ts
+     Enhanced SanctuaryAudioEngine with a breathing 4-voice Hirajoshi pad and LFO filter,
+     24-step evolving koto melody with stereo ping-pong delay, shakuhachi-inspired wind
+     swells, subtle rhythmic wood pulse, and master dynamics compression.
+
+10. Direct Live Site Navigation on Work Cards
+   - src/components/WorksSection.tsx
+     Cards with a `liveUrl` (Placement CRM -> https://crm-suma.vercel.app/ and
+     VJ Home Foods -> https://www.vjhomefoods.com/) now navigate directly to the
+     live website on click; other cards continue opening the case study modal.
+
+11. TNPSC Study Circle Live Link
+   - src/data/studioData.ts
+     Added `liveUrl: 'https://testmaster-eight.vercel.app/'` to TNPSC Study Circle.
+
+12. TMS Repository Link
+   - src/data/studioData.ts
+     Added `liveUrl: 'https://github.com/DEV2111moi/tms.git'` to Transport Management System (TMS).
+
+13. ERP System Live Link
+   - src/data/studioData.ts
+     Added `liveUrl: 'https://erpmoiidev.vercel.app/login'` to Enterprise Resource Planning (ERP) System.
+
+14. Supermarket Billing & POS Repository Link
+   - src/data/studioData.ts
+     Added `liveUrl: 'https://github.com/Zoro-RK/srimakeupstudio'` to Supermarket Billing & POS System.

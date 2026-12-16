@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#110F13"/>
+  <rect x="48" y="48" width="1184" height="624" rx="8" fill="#18151A" stroke="#DFB966" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="48" y="48" width="1184" height="56" rx="8" fill="#1E1A20"/>
+  <text x="84" y="81" fill="#DFB966" font-family="monospace" font-size="15" letter-spacing="2">SUPERMARKET POS // COUNTER #04 BILLING</text>
+  <rect x="1028" y="64" width="172" height="24" rx="4" fill="#DFB966"/>
+  <text x="1050" y="80" fill="#110F13" font-family="monospace" font-size="12" font-weight="bold">BARCODE READY</text>
+
+  <!-- Left: Scanned Items Table -->
+  <rect x="80" y="128" width="700" height="512" rx="6" fill="#141116" stroke="#DFB966" stroke-opacity="0.18"/>
+  <!-- Search / Barcode Input -->
+  <rect x="104" y="152" width="652" height="46" rx="4" fill="#1E1A21" stroke="#DF4636" stroke-opacity="0.6"/>
+  <text x="124" y="180" fill="#DFB966" font-family="monospace" font-size="13">SCAN BARCODE: 8901491101837  |  SEARCH SKU...</text>
+
+  <!-- Table Rows -->
+  <text x="112" y="232" fill="#D6AE5A" fill-opacity="0.65" font-family="monospace" font-size="12">ITEM DESCRIPTION              QTY      GST     AMOUNT</text>
+  <line x1="104" y1="246" x2="756" y2="246" stroke="#DFB966" stroke-opacity="0.18"/>
+
+  <text x="112" y="286" fill="#DFB966" font-family="monospace" font-size="14">Ponni Boiled Rice 5kg          1       5%      ₹ 365.00</text>
+  <line x1="104" y1="306" x2="756" y2="306" stroke="#DFB966" stroke-opacity="0.1"/>
+  <text x="112" y="344" fill="#DFB966" font-family="monospace" font-size="14">Cold Pressed Groundnut Oil     2       5%      ₹ 540.00</text>
+  <line x1="104" y1="364" x2="756" y2="364" stroke="#DFB966" stroke-opacity="0.1"/>
+  <text x="112" y="402" fill="#DFB966" font-family="monospace" font-size="14">Organic Toor Dal 1kg           2       0%      ₹ 320.00</text>
+  <line x1="104" y1="422" x2="756" y2="422" stroke="#DFB966" stroke-opacity="0.1"/>
+  <text x="112" y="460" fill="#DFB966" font-family="monospace" font-size="14">Filter Coffee Powder 500g      1      12%      ₹ 295.00</text>
+  <line x1="104" y1="480" x2="756" y2="480" stroke="#DFB966" stroke-opacity="0.1"/>
+
+  <!-- Barcode Graphic Strip -->
+  <rect x="104" y="536" width="652" height="76" rx="4" fill="#1A161D" stroke="#DFB966" stroke-opacity="0.15"/>
+  <g fill="#DFB966" fill-opacity="0.75">
+    <rect x="140" y="554" width="4" height="40"/><rect x="150" y="554" width="8" height="40"/>
+    <rect x="164" y="554" width="3" height="40"/><rect x="174" y="554" width="6" height="40"/>
+    <rect x="188" y="554" width="2" height="40"/><rect x="196" y="554" width="9" height="40"/>
+    <rect x="212" y="554" width="4" height="40"/><rect x="224" y="554" width="5" height="40"/>
+  </g>
+  <line x1="126" y1="574" x2="246" y2="574" stroke="#DF4636" stroke-width="2.5"/>
+  <text x="280" y="580" fill="#D6AE5A" font-family="monospace" font-size="13">INSTANT STOCK DEDUCTION ACTIVE</text>
+
+  <!-- Right: Checkout Summary Panel -->
+  <rect x="804" y="128" width="396" height="512" rx="6" fill="#141116" stroke="#DF4636" stroke-opacity="0.4"/>
+  <text x="834" y="168" fill="#DFB966" font-family="monospace" font-size="14">GST INVOICE SUMMARY</text>
+  <text x="834" y="220" fill="#D6AE5A" fill-opacity="0.75" font-family="monospace" font-size="14">SUBTOTAL          ₹ 1,442.86</text>
+  <text x="834" y="256" fill="#D6AE5A" fill-opacity="0.75" font-family="monospace" font-size="14">CGST + SGST       ₹    77.14</text>
+  <line x1="834" y1="286" x2="1170" y2="286" stroke="#DFB966" stroke-opacity="0.22"/>
+  <text x="834" y="330" fill="#D6AE5A" font-family="monospace" font-size="13">NET PAYABLE</text>
+  <text x="834" y="382" fill="#DFB966" font-family="sans-serif" font-size="44" font-weight="bold">₹ 1,520.00</text>
+  <rect x="834" y="434" width="160" height="44" rx="4" fill="#1E1A21" stroke="#DFB966" stroke-opacity="0.3"/>
+  <text x="876" y="461" fill="#DFB966" font-family="monospace" font-size="13">UPI / QR</text>
+  <rect x="1010" y="434" width="160" height="44" rx="4" fill="#1E1A21" stroke="#DFB966" stroke-opacity="0.3"/>
+  <text x="1062" y="461" fill="#DFB966" font-family="monospace" font-size="13">CARD</text>
+  <rect x="834" y="510" width="336" height="64" rx="5" fill="#DF4636"/>
+  <text x="902" y="548" fill="#110F13" font-family="monospace" font-size="15" font-weight="bold">PRINT GST RECEIPT [F10]</text>
+</svg>

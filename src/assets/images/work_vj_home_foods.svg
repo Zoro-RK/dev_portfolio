@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#110F13"/>
+  <rect x="48" y="48" width="1184" height="624" rx="8" fill="#18151A" stroke="#DFB966" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Storefront Header -->
+  <rect x="48" y="48" width="1184" height="62" rx="8" fill="#1F1B20"/>
+  <text x="88" y="86" fill="#DFB966" font-family="serif" font-size="22" font-weight="bold" letter-spacing="2">VJ HOME FOODS</text>
+  <text x="340" y="85" fill="#D6AE5A" fill-opacity="0.7" font-family="monospace" font-size="12">SNACKS  ·  PICKLES  ·  SPICE BLENDS  ·  SWEETS</text>
+  <rect x="1030" y="65" width="166" height="28" rx="4" fill="#DF4636"/>
+  <text x="1062" y="83" fill="#110F13" font-family="monospace" font-size="12" font-weight="bold">CART (3 ITEMS)</text>
+
+  <!-- Product Grid (3 Artisanal Food Cards) -->
+  <!-- Card 1 -->
+  <rect x="84" y="142" width="352" height="494" rx="6" fill="#141116" stroke="#DFB966" stroke-opacity="0.22"/>
+  <rect x="106" y="164" width="308" height="230" rx="4" fill="#1E1A1E"/>
+  <!-- Stylized Bowl & Murukku Rings -->
+  <ellipse cx="260" cy="316" rx="108" ry="34" fill="#2B231E" stroke="#DFB966" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="230" cy="274" r="32" stroke="#DFB966" stroke-width="6" stroke-opacity="0.9"/>
+  <circle cx="230" cy="274" r="18" stroke="#DFB966" stroke-width="4" stroke-opacity="0.75"/>
+  <circle cx="288" cy="268" r="30" stroke="#E2C37E" stroke-width="6" stroke-opacity="0.85"/>
+  <circle cx="288" cy="268" r="16" stroke="#E2C37E" stroke-width="4" stroke-opacity="0.7"/>
+  <text x="108" y="432" fill="#DFB966" font-family="serif" font-size="22">Traditional Kai Murukku</text>
+  <text x="108" y="460" fill="#D6AE5A" fill-opacity="0.72" font-family="sans-serif" font-size="14">Hand-twisted rice &amp; urad crisp</text>
+  <rect x="108" y="486" width="64" height="28" rx="4" fill="#DF4636" fill-opacity="0.2" stroke="#DF4636"/>
+  <text x="122" y="505" fill="#DFB966" font-family="monospace" font-size="12">250g</text>
+  <rect x="182" y="486" width="64" height="28" rx="4" fill="#1E1A20" stroke="#DFB966" stroke-opacity="0.25"/>
+  <text x="196" y="505" fill="#D6AE5A" font-family="monospace" font-size="12">500g</text>
+  <rect x="256" y="486" width="64" height="28" rx="4" fill="#1E1A20" stroke="#DFB966" stroke-opacity="0.25"/>
+  <text x="274" y="505" fill="#D6AE5A" font-family="monospace" font-size="12">1kg</text>
+  <rect x="108" y="544" width="306" height="44" rx="4" fill="#DF4636"/>
+  <text x="200" y="571" fill="#110F13" font-family="monospace" font-size="13" font-weight="bold">ADD TO BASKET</text>
+
+  <!-- Card 2 -->
+  <rect x="464" y="142" width="352" height="494" rx="6" fill="#141116" stroke="#DFB966" stroke-opacity="0.22"/>
+  <rect x="486" y="164" width="308" height="230" rx="4" fill="#1E1A1E"/>
+  <!-- Stylized Spice Jar / Pickle -->
+  <rect x="590" y="214" width="100" height="124" rx="14" fill="#2A1D1B" stroke="#DFB966" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="602" y="198" width="76" height="20" rx="4" fill="#DFB966" fill-opacity="0.8"/>
+  <circle cx="640" cy="276" r="24" fill="#DF4636" fill-opacity="0.85"/>
+  <text x="488" y="432" fill="#DFB966" font-family="serif" font-size="22">Avakkai Mango Pickle</text>
+  <text x="488" y="460" fill="#D6AE5A" fill-opacity="0.72" font-family="sans-serif" font-size="14">Sun-cured gingelly oil &amp; mustard</text>
+  <rect x="488" y="486" width="64" height="28" rx="4" fill="#DF4636" fill-opacity="0.2" stroke="#DF4636"/>
+  <text x="502" y="505" fill="#DFB966" font-family="monospace" font-size="12">300g</text>
+  <rect x="562" y="486" width="64" height="28" rx="4" fill="#1E1A20" stroke="#DFB966" stroke-opacity="0.25"/>
+  <text x="576" y="505" fill="#D6AE5A" font-family="monospace" font-size="12">500g</text>
+  <rect x="488" y="544" width="306" height="44" rx="4" fill="#DFB966"/>
+  <text x="580" y="571" fill="#110F13" font-family="monospace" font-size="13" font-weight="bold">ADD TO BASKET</text>
+
+  <!-- Card 3 -->
+  <rect x="844" y="142" width="352" height="494" rx="6" fill="#141116" stroke="#DFB966" stroke-opacity="0.22"/>
+  <rect x="866" y="164" width="308" height="230" rx="4" fill="#1E1A1E"/>
+  <!-- Stylized Brass Spice Bowls -->
+  <circle cx="980" cy="278" r="46" fill="#2A2318" stroke="#DFB966" stroke-width="2.5"/>
+  <circle cx="980" cy="278" r="32" fill="#DFB966" fill-opacity="0.55"/>
+  <circle cx="1066" cy="278" r="46" fill="#2A1D1B" stroke="#DF4636" stroke-width="2.5"/>
+  <circle cx="1066" cy="278" r="32" fill="#DF4636" fill-opacity="0.65"/>
+  <text x="868" y="432" fill="#DFB966" font-family="serif" font-size="22">Artisanal Masala Blends</text>
+  <text x="868" y="460" fill="#D6AE5A" fill-opacity="0.72" font-family="sans-serif" font-size="14">Small-batch roasted &amp; stone-ground</text>
+  <rect x="868" y="486" width="64" height="28" rx="4" fill="#DF4636" fill-opacity="0.2" stroke="#DF4636"/>
+  <text x="882" y="505" fill="#DFB966" font-family="monospace" font-size="12">200g</text>
+  <rect x="942" y="486" width="64" height="28" rx="4" fill="#1E1A20" stroke="#DFB966" stroke-opacity="0.25"/>
+  <text x="956" y="505" fill="#D6AE5A" font-family="monospace" font-size="12">500g</text>
+  <rect x="868" y="544" width="306" height="44" rx="4" fill="#DFB966"/>
+  <text x="960" y="571" fill="#110F13" font-family="monospace" font-size="13" font-weight="bold">ADD TO BASKET</text>
+</svg>

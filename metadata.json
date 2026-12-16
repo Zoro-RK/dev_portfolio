@@ -1,0 +1,6 @@
+{
+  "name": "MOIDEV — Software Engineering & Enterprise Systems Studio",
+  "description": "A creative software engineering studio portfolio showcasing ERP, Supermarket Billing, Placement CRM, Transport Management (TMS), VJ Home Foods, and TNPSC Study Circle platforms alongside an interactive Three.js sanctuary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
