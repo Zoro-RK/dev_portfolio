@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#110F13"/>
+  <rect x="48" y="48" width="1184" height="624" rx="8" fill="#18151A" stroke="#DFB966" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="48" y="48" width="1184" height="56" rx="8" fill="#1E1A20"/>
+  <text x="84" y="81" fill="#DFB966" font-family="monospace" font-size="15" letter-spacing="2">TMS // FLEET DISPATCH &amp; ROUTE TELEMETRY</text>
+  <rect x="1040" y="64" width="160" height="24" rx="4" fill="#DF4636"/>
+  <text x="1062" y="80" fill="#110F13" font-family="monospace" font-size="12" font-weight="bold">LIVE DISPATCH</text>
+
+  <!-- Left: Route Map Canvas -->
+  <rect x="80" y="128" width="730" height="512" rx="6" fill="#121015" stroke="#DFB966" stroke-opacity="0.2"/>
+  <!-- Subtle Map Grid -->
+  <path d="M80 230H810M80 330H810M80 430H810M80 530H810M220 128V640M380 128V640M540 128V640M700 128V640" stroke="#DFB966" stroke-opacity="0.06"/>
+  <!-- Route Paths -->
+  <path d="M160 540 C 260 490, 310 380, 440 340 S 620 260, 720 200" stroke="#DFB966" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M160 540 C 260 490, 310 380, 440 340 S 620 260, 720 200" stroke="#DF4636" stroke-width="3.5" stroke-dasharray="12 10" stroke-linecap="round"/>
+  <path d="M190 220 C 290 260, 360 320, 440 340 S 590 470, 710 520" stroke="#DFB966" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <!-- Waypoint Nodes -->
+  <circle cx="160" cy="540" r="12" fill="#121015" stroke="#DFB966" stroke-width="3"/>
+  <circle cx="440" cy="340" r="14" fill="#DF4636"/>
+  <circle cx="440" cy="340" r="24" stroke="#DF4636" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="720" cy="200" r="12" fill="#121015" stroke="#DFB966" stroke-width="3"/>
+  <circle cx="190" cy="220" r="8" fill="#DFB966"/>
+  <circle cx="710" cy="520" r="8" fill="#DFB966"/>
+  <!-- Route Badge -->
+  <rect x="110" y="156" width="250" height="44" rx="4" fill="#1E1A21" stroke="#DFB966" stroke-opacity="0.25"/>
+  <text x="128" y="183" fill="#DFB966" font-family="monospace" font-size="13">TRK-408 · ON SCHEDULE · 68 KM/H</text>
+
+  <!-- Right: Active Fleet & Trips Panel -->
+  <rect x="834" y="128" width="366" height="512" rx="6" fill="#141116" stroke="#DFB966" stroke-opacity="0.18"/>
+  <text x="860" y="164" fill="#DFB966" font-family="monospace" font-size="13">ACTIVE CONSIGNMENTS</text>
+
+  <rect x="858" y="186" width="318" height="100" rx="5" fill="#1E1A21" stroke="#DF4636" stroke-opacity="0.45"/>
+  <text x="878" y="214" fill="#DFB966" font-family="monospace" font-size="14" font-weight="bold">TRIP #TMS-8841</text>
+  <text x="878" y="238" fill="#D6AE5A" fill-opacity="0.7" font-family="monospace" font-size="12">Chennai Hub -> Bengaluru Yard</text>
+  <rect x="878" y="256" width="278" height="6" rx="3" fill="#2A242D"/>
+  <rect x="878" y="256" width="198" height="6" rx="3" fill="#DF4636"/>
+
+  <rect x="858" y="304" width="318" height="100" rx="5" fill="#1E1A21" stroke="#DFB966" stroke-opacity="0.2"/>
+  <text x="878" y="332" fill="#DFB966" font-family="monospace" font-size="14" font-weight="bold">TRIP #TMS-8842</text>
+  <text x="878" y="356" fill="#D6AE5A" fill-opacity="0.7" font-family="monospace" font-size="12">Coimbatore -> Madurai Depot</text>
+  <rect x="878" y="374" width="278" height="6" rx="3" fill="#2A242D"/>
+  <rect x="878" y="374" width="130" height="6" rx="3" fill="#DFB966"/>
+
+  <rect x="858" y="422" width="318" height="100" rx="5" fill="#1E1A21" stroke="#DFB966" stroke-opacity="0.2"/>
+  <text x="878" y="450" fill="#DFB966" font-family="monospace" font-size="14" font-weight="bold">TRIP #TMS-8843</text>
+  <text x="878" y="474" fill="#D6AE5A" fill-opacity="0.7" font-family="monospace" font-size="12">Salem -> Trichy Freight Gate</text>
+  <rect x="878" y="492" width="278" height="6" rx="3" fill="#2A242D"/>
+  <rect x="878" y="492" width="245" height="6" rx="3" fill="#DFB966"/>
+
+  <!-- Bottom Fleet Metric -->
+  <rect x="858" y="540" width="318" height="76" rx="5" fill="#1A161D" stroke="#DFB966" stroke-opacity="0.2"/>
+  <text x="878" y="568" fill="#D6AE5A" fill-opacity="0.7" font-family="monospace" font-size="12">FLEET UTILIZATION</text>
+  <text x="878" y="600" fill="#DFB966" font-family="sans-serif" font-size="24" font-weight="bold">94.2% ACTIVE</text>
+</svg>

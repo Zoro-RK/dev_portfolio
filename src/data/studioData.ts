@@ -81,7 +81,7 @@ export const STUDIO_METRICS: StudioMetric[] = [
     context: 'Engineered for high-frequency billing, inventory sync, and multi-user workflows',
   },
   {
-    value: '04',
+    value: '03',
     label: 'Core Engineers',
     context: 'Collaborative full-stack product team shipping end-to-end digital platforms',
   },
@@ -114,15 +114,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     focus: 'Business logic automation, analytics pipelines & role access',
     githubUrl: 'https://github.com/Yokesh2203',
     avatarUrl: 'https://github.com/Yokesh2203.png',
-  },
-  {
-    id: 'ajjiajji',
-    handle: '@ajjiajji',
-    name: 'Ajay Prasath',
-    role: 'Application & Integration Engineer',
-    focus: 'POS billing, fleet workflows & collaborative web platforms',
-    githubUrl: 'https://github.com/ajjiajji',
-    avatarUrl: 'https://github.com/ajjiajji.png',
   },
 ];
 
