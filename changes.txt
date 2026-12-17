@@ -132,3 +132,21 @@ Summary of Changes
 14. Supermarket Billing & POS Repository Link
    - src/data/studioData.ts
      Added `liveUrl: 'https://github.com/Zoro-RK/srimakeupstudio'` to Supermarket Billing & POS System.
+
+15. Team Member Display Names
+   - src/data/studioData.ts
+     Updated TEAM_MEMBERS display names while preserving GitHub handles and URLs:
+     * @DEV2111moi -> Devendra Kumar
+     * @Zoro-RK    -> Ruuban Raj
+     * @Yokesh2203 -> Yokesh
+     * @ajjiajji   -> Ajay Prasath
+
+16. Realistic Webpage Images (TMS, ERP System, Supermarket Billing & POS)
+   - Added realistic editorial webpage/product photographs in src/assets/images/:
+     * work_tms_real.jpg
+     * work_erp_system_real.jpg
+     * work_supermarket_billing_real.jpg
+   - Updated src/data/studioData.ts to use these realistic images for TMS, ERP, and
+     Supermarket Billing & POS.
+   - Placement CRM, VJ Home Foods, and TNPSC Study Circle remain on their 16:9 webpage UI
+     SVG visuals due to HTTP 503 UNAVAILABLE capacity errors on gemini-nano-banana-3.

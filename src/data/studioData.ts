@@ -91,7 +91,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'dev2111moi',
     handle: '@DEV2111moi',
-    name: 'DEV2111moi',
+    name: 'Devendra Kumar',
     role: 'Full-Stack & UI Engineer',
     focus: 'Frontend architecture, interactive interfaces & product delivery',
     githubUrl: 'https://github.com/DEV2111moi',
@@ -100,7 +100,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'zoro-rk',
     handle: '@Zoro-RK',
-    name: 'Zoro-RK',
+    name: 'Ruuban Raj',
     role: 'Systems & Backend Architect',
     focus: 'Core ERP workflows, database modeling & API performance',
     githubUrl: 'https://github.com/Zoro-RK',
@@ -109,7 +109,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'yokesh2203',
     handle: '@Yokesh2203',
-    name: 'Yokesh2203',
+    name: 'Yokesh',
     role: 'Platform & CRM Engineer',
     focus: 'Business logic automation, analytics pipelines & role access',
     githubUrl: 'https://github.com/Yokesh2203',
@@ -118,7 +118,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'ajjiajji',
     handle: '@ajjiajji',
-    name: 'ajjiajji',
+    name: 'Ajay Prasath',
     role: 'Application & Integration Engineer',
     focus: 'POS billing, fleet workflows & collaborative web platforms',
     githubUrl: 'https://github.com/ajjiajji',
@@ -169,8 +169,8 @@ export const STUDIO_WORKS: WorkProject[] = [
     solution:
       'Developed a centralized dispatch console with trip lifecycle tracking, automated freight billing, vehicle compliance reminders, and cost-per-kilometer reporting.',
     deliverables: ['Dispatch & Routing', 'Fleet & Driver Logs', 'Freight Invoicing', 'Trip Cost Analytics'],
-    image: '/src/assets/images/work_tms.svg',
-    imageAlt: 'Transport Management System fleet dispatch and live route telemetry interface',
+    image: '/src/assets/images/work_tms_real.jpg',
+    imageAlt: 'Transport Management System dispatch monitor displaying live fleet routes and trip schedules',
     liveUrl: 'https://github.com/DEV2111moi/tms.git',
   },
   {
@@ -207,8 +207,8 @@ export const STUDIO_WORKS: WorkProject[] = [
     solution:
       'Architected a role-based web application with automated purchase-to-pay workflows, live inventory thresholds, and exportable audit-ready financial reports.',
     deliverables: ['Inventory & Procurement', 'Finance & Ledger', 'Role-Based Access', 'Executive Dashboards'],
-    image: '/src/assets/images/work_erp_system.svg',
-    imageAlt: 'Enterprise Resource Planning executive ledger, procurement, and inventory dashboard',
+    image: '/src/assets/images/work_erp_system_real.jpg',
+    imageAlt: 'Ultrawide display showing Enterprise Resource Planning financial ledger, procurement, and inventory dashboard',
     liveUrl: 'https://erpmoiidev.vercel.app/login',
   },
   {
@@ -226,8 +226,8 @@ export const STUDIO_WORKS: WorkProject[] = [
     solution:
       'Engineered a keyboard-first POS interface with instant barcode lookup, thermal receipt printing, split-payment handling, and automated stock alerts.',
     deliverables: ['Fast POS Checkout', 'GST & Tax Invoicing', 'Barcode Inventory Sync', 'Shift & Sales Reports'],
-    image: '/src/assets/images/work_supermarket_billing.svg',
-    imageAlt: 'Supermarket POS billing counter interface with barcode scan and GST invoice summary',
+    image: '/src/assets/images/work_supermarket_billing_real.jpg',
+    imageAlt: 'Modern supermarket checkout counter with touchscreen POS billing system and barcode scanner',
     liveUrl: 'https://github.com/Zoro-RK/srimakeupstudio',
   },
   {
